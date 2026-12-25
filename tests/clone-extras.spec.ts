@@ -18,3 +18,11 @@ test('an unknown address shows the site menu', async ({ page }) => {
   await expect(page.locator('header a').first()).toBeVisible()
   await expect(page.locator('#ffc-standard-footer')).toHaveCount(1)
 })
+
+// The capture once wrote & as &amp; here, which dropped the "in honor of" choice.
+test('the donation form keeps all of its options', async ({ page }) => {
+  const html = await (await page.request.get('/donate/')).text()
+  const src = html.match(/https:\/\/secure\.givelively\.org\/widgets[^']*/)?.[0]
+  expect(src).toContain('&show_in_honor_of=true&')
+  expect(src).not.toContain('&amp;')
+})
