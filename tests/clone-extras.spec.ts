@@ -21,11 +21,8 @@ test('an unknown address shows the site menu', async ({ page }) => {
 
 // The capture once wrote & as &amp; here, which dropped the "in honor of" choice.
 test('the donation form keeps all of its options', async ({ page }) => {
-  await page.goto('/donate/')
-  const src = await page
-    .locator('script', { hasText: 'givelively.org/widgets' })
-    .first()
-    .textContent()
+  const html = await (await page.request.get('/donate/')).text()
+  const src = html.match(/https:\/\/secure\.givelively\.org\/widgets[^']*/)?.[0]
   expect(src).toContain('&show_in_honor_of=true&')
   expect(src).not.toContain('&amp;')
 })
