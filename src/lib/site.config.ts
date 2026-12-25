@@ -205,9 +205,9 @@ export const siteConfig: SiteConfig = {
     'We are a nonprofit organization dedicated to funding the first medication to treat traumatic brain injuries and other intractable neurological conditions.',
   shortDescription:
     'To decrease the cost and improve the rate and effectiveness of successful traumatic brain injury drug launches.',
-  // No custom domain yet (public/CNAME absent), so the site is served from
-  // the GitHub Pages project URL. Switch to https://thebirf.org at DNS cutover.
-  url: 'https://freeforcharity.github.io',
+  // The custom domain in public/CNAME. deploy.yml builds with an empty base
+  // path while that file exists, so the two move together.
+  url: 'https://thebirf.org',
   twitterHandle: '@The_BIRF',
   contactEmail: 'info@thebirf.org',
   keywords: [
