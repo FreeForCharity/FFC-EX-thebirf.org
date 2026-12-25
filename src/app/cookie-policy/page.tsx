@@ -232,8 +232,8 @@ export default function CookiePolicy() {
             </p>
             <p className="text-sm text-[#666] mb-2">
               Everywhere else, Google Analytics cookies are set from your first visit. You can turn
-              them off at any time using the Cookie Preferences link in our footer, and we will
-              delete the cookies listed below when you do. Which of these defaults applies to you is
+              them off at any time using the Cookie settings link in our footer, and we will delete
+              the cookies listed below when you do. Which of these defaults applies to you is
               determined by Google from your IP address at the time of your visit; IP geolocation is
               approximate.
             </p>
@@ -495,7 +495,7 @@ export default function CookiePolicy() {
             does not read those browser signals. In the EEA, the UK, and Switzerland, analytics and
             marketing cookies are off until you opt in through the consent banner. Everywhere else,
             analytics cookies are set from your first visit under Google Consent Mode; you can turn
-            them off at any time via the Cookie Preferences link in the footer, and we delete the
+            them off at any time via the Cookie settings link in the footer, and we delete the
             cookies this site set when you do. Session recording (Microsoft Clarity) and marketing
             tags (Meta Pixel) load only after your explicit opt-in, everywhere in the world.
           </p>
