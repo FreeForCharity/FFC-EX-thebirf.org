@@ -162,31 +162,29 @@ function lift(url, up) {
 export function liftRelativeUrls(html, depth) {
   const up = '../'.repeat(depth);
   if (!up) return html;
-  return (
-    String(html)
-      .replace(URL_ATTRS, (m, a, q, v) => `${a}${q}${lift(v, up)}${q}`)
-      // Divi loads its late stylesheet from inline JS: ["./wp-content/et-cache/..."],
-      // often with escaped slashes. Only that exact quoted "./wp-..." start is lifted.
-      .replace(
-        /(["'])\.(\\?\/)(?=wp-(?:content|includes)\\?\/)/g,
-        (m, q, slash) => `${q}${up.replace(/\//g, () => slash)}`,
-      )
-      .replace(
-        SRCSET_ATTRS,
-        (m, a, q, v) =>
-          `${a}${q}${v
-            .split(',')
-            .map((c) => c.replace(/^(\s*)(\S+)/, (x, sp, url) => sp + lift(url, up)))
-            .join(',')}${q}`,
-      )
-      .replace(
-        /(<style\b[^>]*>)([\s\S]*?)(<\/style>)/gi,
-        (m, a, css, z) => a + liftCssUrls(css, up) + z,
-      )
-      .replace(/(\sstyle=)(?:"([^"]*)"|'([^']*)')/gi, (m, a, dq, sq) =>
-        dq !== undefined ? `${a}"${liftCssUrls(dq, up)}"` : `${a}'${liftCssUrls(sq, up)}'`,
-      )
-  );
+  return String(html)
+    .replace(URL_ATTRS, (m, a, q, v) => `${a}${q}${lift(v, up)}${q}`)
+    // Divi loads its late stylesheet from inline JS: ["./wp-content/et-cache/..."],
+    // often with escaped slashes. Only that exact quoted "./wp-..." start is lifted.
+    .replace(
+      /(["'])\.(\\?\/)(?=wp-(?:content|includes)\\?\/)/g,
+      (m, q, slash) => `${q}${up.replace(/\//g, () => slash)}`,
+    )
+    .replace(
+      SRCSET_ATTRS,
+      (m, a, q, v) =>
+        `${a}${q}${v
+          .split(',')
+          .map((c) => c.replace(/^(\s*)(\S+)/, (x, sp, url) => sp + lift(url, up)))
+          .join(',')}${q}`,
+    )
+    .replace(
+      /(<style\b[^>]*>)([\s\S]*?)(<\/style>)/gi,
+      (m, a, css, z) => a + liftCssUrls(css, up) + z,
+    )
+    .replace(/(\sstyle=)(?:"([^"]*)"|'([^']*)')/gi, (m, a, dq, sq) =>
+      dq !== undefined ? `${a}"${liftCssUrls(dq, up)}"` : `${a}'${liftCssUrls(sq, up)}'`,
+    );
 }
 
 /**
@@ -212,7 +210,10 @@ function titleOf(html) {
  * the original page rather than shipping a broken one.
  */
 export function wrapPolicyPage(shellHtml, policyHtml, route, depthOverride) {
-  const shell = String(shellHtml);
+  // Nothing in the menu is the page being read, so no entry stays marked.
+  const shell = String(shellHtml)
+    .replace(/\s(?:current-menu-item|current_page_item|current-menu-parent)\b/g, '')
+    .replace(/\saria-current="page"/g, '');
   const body = policyBody(policyHtml);
   // The whole-body fallback is for a shell with no site navigation (a
   // coming-soon screen); on a real page it would replace the header and menu.
