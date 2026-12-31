@@ -2,8 +2,6 @@ import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { siteConfig } from '../src/lib/site.config'
 
-const GITHUB_PAGES_PROJECT_PATH = '/FFC-EX-thebirf.org'
-
 const root = process.cwd()
 
 function readFixture(path: string): string {
@@ -59,9 +57,10 @@ describe('deployable security artifacts', () => {
       expect(wellKnownPayload).not.toMatch(/^Contact:/m)
     }
     expect(wellKnownPayload).toContain('Preferred-Languages: en')
-    // No public/CNAME: the site is served only under the GitHub Pages project
-    // path, so every URL carries it.
-    const base = `${siteConfig.url}${GITHUB_PAGES_PROJECT_PATH}`
+    // public/CNAME is present, so the site is served at the domain root.
+    const base = siteConfig.url
+    expect(readFixture('public/CNAME').trim()).toBe(new URL(base).hostname)
+    expect(wellKnownPayload).not.toContain('/FFC-EX-thebirf.org')
     expect(wellKnownPayload).toContain(`Canonical: ${base}/.well-known/security.txt`)
     expect(wellKnownPayload).toContain(`Canonical: ${base}/security.txt`)
     expect(wellKnownPayload).toContain(`Policy: ${base}${siteConfig.vulnerabilityDisclosurePath}`)
