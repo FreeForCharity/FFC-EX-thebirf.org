@@ -1,27 +1,32 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { siteUrl } from '@/lib/site.config'
+import { siteConfig, siteUrl } from '@/lib/site.config'
+import { pageMetadata } from '@/lib/pageMetadata'
+import ContactDetails from '@/components/policy/ContactDetails'
+import SupportingOrgDisclosure from '@/components/policy/SupportingOrgDisclosure'
+import ContactEmail from '@/components/policy/ContactEmail'
 
-export const metadata: Metadata = {
-  title: 'Privacy Policy | Free For Charity',
-  description: 'Privacy Policy for Free For Charity website',
-  // Own canonical: without it Next inherits the layout's, which points at the home page.
-  alternates: { canonical: siteUrl('/privacy-policy') },
-}
+export const metadata: Metadata = pageMetadata({
+  title: 'Privacy Policy',
+  description: `Privacy Policy for ${siteConfig.name}`,
+  path: '/privacy-policy',
+})
+
+const p = 'text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]'
+const li = 'text-[14px] text-[#666] leading-[24px] font-[500]'
+const h3 = 'text-[18px] text-[#333] pb-[10px] leading-[24px] font-[700]'
 
 export default function PrivacyPolicy() {
   return (
     <main id="main-content" className="pt-[140px] pb-[54px]">
       <div className="py-[27px] w-[90%] md:w-[80%] mx-auto">
-        <div id="aria-font">
-          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]"></p>
+        <div className="aria-font">
           <h1 className="text-[30px] text-[#333] pb-[10px] leading-[1em] font-[500]">
             <strong>Privacy Policy</strong>
           </h1>
-          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
-            <em>Effective Date: 08-30-2026</em>
+          <p className={p}>
+            <em>Effective Date: 12-25-2026</em>
           </p>
-
           {/* Section 1 */}
           <ol className="list-decimal list-inside pb-[1em]">
             <li>
@@ -30,13 +35,16 @@ export default function PrivacyPolicy() {
               </h2>
             </li>
           </ol>
-          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
-            At Free for Charity, accessible from https://freeforcharity.org, your privacy is one of
-            our primary concerns. This Privacy Policy document contains types of information we
-            collect and record, and how we use it. By using our website, you hereby consent to our
-            Privacy Policy and agree to its terms.
+          <p className={p}>
+            At {siteConfig.name}, accessible from{' '}
+            {/* siteUrl(), not siteConfig.url -- see ContactDetails: the origin alone drops the GitHub Pages base path and links off this site. */}
+            <a href={siteUrl('/')} className="text-[#0062cc] underline">
+              {siteUrl('/')}
+            </a>
+            , your privacy is one of our primary concerns. This Privacy Policy document contains
+            types of information we collect and record, and how we use it. By using our website, you
+            hereby consent to our Privacy Policy and agree to its terms.
           </p>
-
           {/* Section 2 */}
           <ol className="list-decimal list-inside pb-[1em]" start={2}>
             <li>
@@ -45,10 +53,17 @@ export default function PrivacyPolicy() {
               </h2>
             </li>
           </ol>
-          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
-            Our website address is: https://freeforcharity.org
+          <p className={p}>
+            Our website address is:{' '}
+            <a href={siteUrl('/')} className="text-[#0062cc] underline">
+              {siteUrl('/')}
+            </a>
           </p>
-
+          <p className={p}>
+            {siteConfig.name} is the organization responsible for this website and for the personal
+            data described in this policy.
+          </p>
+          <SupportingOrgDisclosure />
           {/* Section 3 */}
           <ol className="list-decimal list-inside pb-[1em]" start={3}>
             <li>
@@ -57,144 +72,38 @@ export default function PrivacyPolicy() {
               </h2>
             </li>
           </ol>
-
-          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
-            <strong>3.1. Comments</strong>
+          <h3 className={h3}>3.1. Email</h3>
+          <p className={p}>
+            This website has no contact form. If you write to us, we receive your email address and
+            whatever you put in the message.
           </p>
-          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
-            When visitors leave comments on the site, we collect:
+          <p className={p}>
+            The search box looks through the pages in your own browser and sends us nothing.
           </p>
-          <ul className="list-disc list-inside space-y-[4px] pb-[1em]">
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-              <strong>Data from the comments form:</strong> This includes your name, email address,
-              website, and the comment itself.
-            </li>
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-              <strong>IP Address and Browser User Agent String:</strong> To assist with spam
-              detection and enhance security.
-            </li>
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-              <strong>Gravatar Service:</strong> An anonymized string created from your email
-              address (also called a hash) may be provided to the Gravatar service to see if you are
-              using it. After approval of your comment, your profile picture (if available) is
-              visible to the public in the context of your comment. The Gravatar service privacy
-              policy is available here: Gravatar Privacy Policy
-            </li>
-          </ul>
-
-          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500] mt-[1em]">
-            <strong>3.2. Media</strong>
+          <h3 className={h3}>3.2. Cookies</h3>
+          <p className={p}>
+            Our website sets one cookie, which remembers your answer to the cookie notice. It loads
+            no analytics or advertising tags. See our{' '}
+            <Link href="/cookie-policy" className="text-[#0062cc] underline">
+              Cookie Policy
+            </Link>{' '}
+            for details.
           </p>
-          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
-            If you upload images to the website:
+          <h3 className={h3}>3.3. Other Companies</h3>
+          <p className={p}>
+            Every page loads its lettering from Google Fonts, so Google&apos;s servers see your
+            internet address. Google says that Google Fonts sets no cookies.
           </p>
-          <ul className="list-inside list-disc space-y-[4px] pb-[1em]">
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-              <strong>Embedded Location Data:</strong> Please avoid uploading images with embedded
-              location data (EXIF GPS) included. Visitors can download and extract any location data
-              from images on the website.
-            </li>
-          </ul>
-
-          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500] mt-[1em]">
-            <strong>3.3. Cookies</strong>
+          <p className={p}>
+            Every page also loads the UserWay accessibility menu, which can keep the settings you
+            choose in your browser.
           </p>
-          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
-            Our website uses cookies to enhance your browsing experience:
+          <p className={p}>
+            The Donate page shows a donation form run by Give Lively. What you enter there goes to
+            Give Lively and its payment companies, never to this website, and Give Lively&apos;s
+            privacy policy applies.
           </p>
-          <ul className="list-inside list-disc space-y-[4px] pb-[1em]">
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-              <strong>Comments Cookies:</strong> When you leave a comment, you may opt-in to saving
-              your name, email address, and website in cookies. These are for your convenience for
-              future comments and last for one year.
-            </li>
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-              <strong>Login Cookies:</strong> When you log in, we set up cookies to save your login
-              information and screen display choices.
-              <ul className="list-disc list-inside ml-[1rem] mt-[4px] pb-[1em] space-y-[2px]">
-                <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-                  Login cookies last for two days.
-                </li>
-                <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-                  Screen options cookies last for one year.
-                </li>
-                <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-                  Selecting “Remember Me” extends login retention to two weeks.
-                </li>
-                <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-                  Logging out removes login cookies.
-                </li>
-              </ul>
-            </li>
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-              <strong>Temporary Cookies:</strong> Visiting our login page sets a temporary cookie to
-              determine if your browser accepts cookies. It contains no personal data and is
-              discarded when you close your browser.
-            </li>
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-              <strong>Editing or Publishing Articles:</strong> This sets an additional cookie in
-              your browser, indicating the post ID of the article you just edited. It expires after
-              one day.
-            </li>
-          </ul>
-
-          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500] mt-[1em]">
-            <strong>3.4. Microsoft Forms - Application Forms</strong>
-          </p>
-          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
-            We use Microsoft Forms (forms.office.com) for our charity application process. When you
-            submit an application through our website:
-          </p>
-          <ul className="list-inside list-disc space-y-[4px] pb-[1em]">
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-              <strong>Data Collected:</strong> Information you provide in the application form
-              (name, email, organization details, etc.)
-            </li>
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-              <strong>Third-Party Processing:</strong> Microsoft Forms is a service provided by
-              Microsoft Corporation. Your form submissions are processed according to
-              Microsoft&apos;s privacy policies.
-            </li>
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-              <strong>Additional Third-Party Services:</strong> Microsoft Forms may use additional
-              services (including HubSpot) for form analytics and feedback collection. These are
-              controlled by Microsoft, not Free For Charity.
-            </li>
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-              <strong>Privacy Policy:</strong> Review Microsoft&apos;s privacy practices at{' '}
-              <a
-                href="https://privacy.microsoft.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-[#007bff] underline"
-              >
-                https://privacy.microsoft.com/
-              </a>
-            </li>
-          </ul>
-
-          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500] mt-[1em]">
-            <strong>3.5. Embedded Content from Other Websites</strong>
-          </p>
-          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
-            Articles on this site may include embedded content (e.g., videos, images, articles).
-            Embedded content from other websites behaves as if you have visited the other website
-            directly. These websites may:
-          </p>
-          <ul className="list-inside list-disc space-y-[4px] pb-[1em]">
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-              Collect data about you.
-            </li>
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">Use cookies.</li>
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-              Embed additional third-party tracking.
-            </li>
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-              Monitor your interaction with the embedded content, including tracking your
-              interaction if you have an account and are logged in to that website.
-            </li>
-          </ul>
-
+          <p className={p}>This website has no comments, user accounts or file uploads.</p>
           {/* Section 4 */}
           <ol className="list-decimal list-inside pb-[1em]" start={4}>
             <li>
@@ -203,32 +112,21 @@ export default function PrivacyPolicy() {
               </h2>
             </li>
           </ol>
-          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
-            We use the collected information for various purposes:
-          </p>
-          <ul className="list-inside list-disc space-y-[4px] pb-[1em]">
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
+          <p className={p}>We use the collected information for various purposes:</p>
+          <ul className="list-disc list-inside space-y-[4px] pb-[1em]">
+            <li className={li}>
               <strong>To Operate and Maintain Our Website:</strong> Ensuring smooth functionality
               and user experience.
             </li>
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
+            <li className={li}>
               <strong>To Improve Customer Service:</strong> Your information helps us respond to
               your requests and support needs more efficiently.
             </li>
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-              <strong>To Personalize User Experience:</strong> Understanding how our users utilize
-              the services and resources provided.
-            </li>
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-              <strong>To Process Transactions:</strong> Information provided during transactions is
-              used strictly for order processing.
-            </li>
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-              <strong>To Send Periodic Emails:</strong> Using the email address to send information
-              and updates pertaining to your interests.
+            <li className={li}>
+              <strong>To Provide Our Services:</strong> We use it to answer you and to arrange
+              volunteering or donations you ask about.
             </li>
           </ul>
-
           {/* Section 5 */}
           <ol className="list-decimal list-inside pb-[1em]" start={5}>
             <li>
@@ -237,26 +135,21 @@ export default function PrivacyPolicy() {
               </h2>
             </li>
           </ol>
-          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
+          <p className={p}>
             We respect your privacy and do not sell, trade, or rent your personal identification
             information to others. However:
           </p>
-          <ul className="list-inside list-disc space-y-[4px] pb-[1em]">
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
+          <ul className="list-disc list-inside space-y-[4px] pb-[1em]">
+            <li className={li}>
               <strong>Service Providers:</strong> We may share your information with third-party
               service providers to help us operate our website or administer activities on our
-              behalf, such as sending out newsletters or surveys.
+              behalf, such as our email provider.
             </li>
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-              <strong>Spam Detection Services:</strong> Visitor comments may be checked through
-              automated spam detection services.
-            </li>
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
+            <li className={li}>
               <strong>Legal Obligations:</strong> We may disclose your information if required to do
               so by law or in response to valid requests by public authorities.
             </li>
           </ul>
-
           {/* Section 6 */}
           <ol className="list-decimal list-inside pb-[1em]" start={6}>
             <li>
@@ -265,33 +158,10 @@ export default function PrivacyPolicy() {
               </h2>
             </li>
           </ol>
-
-          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
-            <strong>6.1. Comments</strong>
+          <p className={p}>
+            We keep emails for as long as we need them to respond to you, to do what you asked for,
+            or to meet a legal obligation. You can ask us to delete them sooner.
           </p>
-          <ul className="list-inside list-disc space-y-[4px] pb-[1em]">
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-              <strong>Retention Period:</strong> Comments and their metadata are retained
-              indefinitely. This allows us to recognize and approve any follow-up comments
-              automatically.
-            </li>
-          </ul>
-
-          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500] mt-[1em]">
-            <strong>6.2. Registered Users</strong>
-          </p>
-          <ul className="list-inside list-disc space-y-[4px] pb-[1em]">
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-              <strong>User Profiles:</strong> For users that register on our website, we store the
-              personal information provided in their user profile.
-            </li>
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-              <strong>User Rights:</strong> All users can see, edit, or delete their personal
-              information at any time (except for changing their username). Website administrators
-              can also view and edit this information.
-            </li>
-          </ul>
-
           {/* Section 7 */}
           <ol className="list-decimal list-inside pb-[1em]" start={7}>
             <li>
@@ -300,155 +170,108 @@ export default function PrivacyPolicy() {
               </h2>
             </li>
           </ol>
-          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
-            You have the following data protection rights:
-          </p>
-          <ul className="list-inside list-disc space-y-[4px] pb-[1em]">
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
+          <p className={p}>You have the following data protection rights:</p>
+          <ul className="list-disc list-inside space-y-[4px] pb-[1em]">
+            <li className={li}>
               <strong>Access and Portability:</strong> Request a copy of the personal data we hold
               about you.
             </li>
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
+            <li className={li}>
               <strong>Correction:</strong> Request that we correct any personal information if it is
               inaccurate or incomplete.
             </li>
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
+            <li className={li}>
               <strong>Erasure:</strong> Request that we erase your personal data, under certain
               conditions.
             </li>
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
+            <li className={li}>
               <strong>Restrict Processing:</strong> Object to our processing of your personal data,
               under certain conditions.
             </li>
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
+            <li className={li}>
               <strong>Withdraw Consent:</strong> Withdraw your consent at any time where we relied
               on your consent to process your personal information.
             </li>
           </ul>
-          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
-            To exercise these rights, please contact us at 520-222-8104.
+          <p className={p}>
+            To exercise these rights, please contact us at{' '}
+            <ContactEmail className="text-[#0062cc] underline" />.
           </p>
-
           {/* Section 8 */}
-          <ol className="list-decimal list-inside pb-[1em]" start={8}>
+          <ol start={8} className="list-decimal list-inside pb-[1em]">
             <li>
               <h2 className="text-[26px] leading-[26px] font-[700] text-[#333] mb-[10px]">
                 <strong>Your Rights in the European Union, United Kingdom, and EEA (GDPR)</strong>
               </h2>
             </li>
           </ol>
-          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
+          <p className={p}>
             If you visit from the European Union, the United Kingdom, or the wider European Economic
             Area, the EU General Data Protection Regulation (GDPR) or the UK GDPR applies to our
             handling of your personal data, and this section supplements the rest of this policy.
           </p>
-          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
+          <p className={p}>
             <strong>Legal bases.</strong> We process personal data only on these bases:
           </p>
-          <ul className="list-inside list-disc space-y-[4px] pb-[1em]">
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-              <strong>Consent:</strong> In the EEA, the UK, and Switzerland, Google&apos;s tags
-              (Google Tag Manager and Google Analytics) set no cookies and read no identifiers until
-              you accept through the cookie consent banner — until then your visit is counted only
-              in an aggregate, cookie-free way that cannot be tied back to you. Session recording
-              (Microsoft Clarity) and marketing tags (Meta Pixel) load only after you explicitly opt
-              in. You can withdraw consent at any time via the Cookie Preferences link in the
-              footer; this site then deletes the tracking cookies it set, Google&apos;s tags return
-              to that cookie-free state, and Clarity and the Meta Pixel stop loading from your next
-              page view.
+          <ul className="list-disc pl-[20px] space-y-[4px] pb-[1em]">
+            <li className={li}>
+              <strong>Consent:</strong> When you choose to send us your details, for example by
+              email.
             </li>
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
+            <li className={li}>
               <strong>Legitimate interests:</strong> Operating, securing, and improving this website
               (for example, essential cookies and server logs), balanced against your rights.
             </li>
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
+            <li className={li}>
               <strong>Legal obligation:</strong> Where processing is required to comply with
               applicable law.
             </li>
           </ul>
-          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
-            <strong>How the regional model works.</strong> We use Google Consent Mode. Whether the
-            permissive or the opt-in default applies is determined by Google from your IP address at
-            the time of your visit; IP geolocation is approximate. In the EEA, the UK, and
-            Switzerland, analytics runs cookie-free until you accept. (Switzerland is included
-            because Google&apos;s consent defaults cover it; the data of visitors in Switzerland is
-            protected by Switzerland&apos;s Federal Act on Data Protection (FADP) rather than the
-            GDPR.) Everywhere else, including the United States, analytics cookies are set from your
-            first pageview, and you can turn them off at any time via the Cookie Preferences link in
-            the footer. See our{' '}
-            <Link href="/cookie-policy" className="text-[#007bff] underline">
-              Cookie Policy
-            </Link>{' '}
-            for the full details.
-          </p>
-          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
+          <p className={p}>
             <strong>Your rights.</strong> You have the right to: access the personal data we hold
             about you; have inaccurate data rectified; have your data erased; restrict or object to
             processing; receive your data in a portable format; and withdraw any consent you have
             given, at any time, without affecting the lawfulness of processing before withdrawal.
           </p>
-          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
-            <strong>Exercising your rights and complaints.</strong> Contact us at{' '}
-            <a href="mailto:clarkemoyer@freeforcharity.org" className="text-[#007bff] underline">
-              clarkemoyer@freeforcharity.org
-            </a>{' '}
-            or 520-222-8104 to exercise any of these rights; we will respond within the time limits
-            the GDPR sets. You also have the right to lodge a complaint with your national data
-            protection supervisory authority (in the UK, the Information Commissioner&apos;s
-            Office).
+          <p className={p}>
+            <strong>Exercising your rights and complaints.</strong> Contact us using the details in
+            the Contact section below to exercise any of these rights; we will respond within the
+            time limits the GDPR sets. You also have the right to lodge a complaint with your
+            national data protection supervisory authority (in the UK, the Information
+            Commissioner&apos;s Office).
           </p>
-
           {/* Section 9 */}
-          <ol className="list-decimal list-inside pb-[1em]" start={9}>
+          <ol start={9} className="list-decimal list-inside pb-[1em]">
             <li>
               <h2 className="text-[26px] leading-[26px] font-[700] text-[#333] mb-[10px]">
                 <strong>Your California Privacy Rights (CCPA/CPRA)</strong>
               </h2>
             </li>
           </ol>
-          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
+          <p className={p}>
             If you are a California resident, the California Consumer Privacy Act, as amended by the
             California Privacy Rights Act (CCPA/CPRA), gives you specific rights, and this section
             supplements the rest of this policy.
           </p>
-          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
-            <strong>We do not sell or share your personal information.</strong> Free For Charity
-            does not sell personal information, and does not share it for cross-context behavioral
-            advertising, as those terms are defined by California law — and has not done so in the
-            preceding 12 months. We do not knowingly collect or sell the personal information of
-            anyone under 16. We do not collect sensitive personal information beyond what is
-            necessary to provide this website and our services, and we do not use it to infer
-            characteristics about you.
+          <p className={p}>
+            <strong>We do not sell or share your personal information.</strong> {siteConfig.name}{' '}
+            has not sold it, or shared it for advertising, in the preceding 12 months, and this
+            website loads no advertising tags. We do not knowingly collect or sell the personal
+            information of anyone under 16.
           </p>
-          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
+          <p className={p}>
             <strong>Your rights.</strong> You have the right to: know what personal information we
             collect, use, and disclose, and to access it; delete personal information we collected
-            from you; correct inaccurate personal information; opt out of any sale or sharing of
-            personal information (not applicable, since we do neither); limit the use of sensitive
-            personal information; and not be discriminated against for exercising any of these
-            rights.
+            from you; correct inaccurate personal information; opt out of the sale or sharing of
+            personal information; limit the use of sensitive personal information; and not be
+            discriminated against for exercising any of these rights.
           </p>
-          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
-            <strong>Opt-out preference signals (Global Privacy Control / Do Not Track).</strong> We
-            do not sell or share personal information as defined by California law, so there is
-            nothing for a Global Privacy Control or Do Not Track signal to opt out of, and this site
-            does not read those browser signals. Analytics cookies are set automatically outside the
-            EEA, the UK, and Switzerland — including in the United States — under Google Consent
-            Mode, and any visitor can turn them off at any time via the Cookie Preferences link in
-            the footer; we delete the cookies this site set when you do. Session recording
-            (Microsoft Clarity) and marketing tags (Meta Pixel) never load without your explicit
-            opt-in, anywhere in the world.
-          </p>
-          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
-            <strong>Exercising your rights.</strong> Submit a request to{' '}
-            <a href="mailto:clarkemoyer@freeforcharity.org" className="text-[#007bff] underline">
-              clarkemoyer@freeforcharity.org
-            </a>{' '}
-            or 520-222-8104. We will verify your request using information associated with your
+          <p className={p}>
+            <strong>Exercising your rights.</strong> Send a request using the details in the Contact
+            section below. We will verify your request using information associated with your
             interactions with us, and you may use an authorized agent to submit a request on your
             behalf. We will respond within the timeframes California law requires.
           </p>
-
           {/* Section 10 */}
           <ol className="list-decimal list-inside pb-[1em]" start={10}>
             <li>
@@ -457,30 +280,24 @@ export default function PrivacyPolicy() {
               </h2>
             </li>
           </ol>
-          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
-            We implement a variety of security measures to maintain the safety of your personal
-            information:
+          <p className={p}>
+            We implement measures to maintain the safety of your personal information:
           </p>
-          <ul className="list-inside list-disc space-y-[4px] pb-[1em]">
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-              <strong>Secure Socket Layer (SSL) Technology:</strong> To encrypt sensitive
-              information transmitted online.
+          <ul className="list-disc list-inside space-y-[4px] pb-[1em]">
+            <li className={li}>
+              <strong>Secure Socket Layer (SSL) Technology:</strong> To encrypt information sent
+              between your browser and this website.
             </li>
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-              <strong>Access Controls:</strong> Limited access to your personal data to those
-              employees, agents, contractors, and other third parties who have a business need to
-              know.
-            </li>
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-              <strong>Regular Security Audits:</strong> To identify and address potential
-              vulnerabilities.
+            <li className={li}>
+              <strong>Access Controls:</strong> Limited access to your personal data to those who
+              have a business need to know.
             </li>
           </ul>
-          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500] italic">
+          <p className={p}>
             However, please note that no method of transmission over the Internet or method of
-            electronic storage is 100% secure.
+            electronic storage is 100% secure. Please do not send passwords or other sensitive
+            details by email.
           </p>
-
           {/* Section 11 */}
           <ol className="list-decimal list-inside pb-[1em]" start={11}>
             <li>
@@ -489,13 +306,12 @@ export default function PrivacyPolicy() {
               </h2>
             </li>
           </ol>
-          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
-            Our website may contain links to external sites that are not operated by us. We have no
-            control over and assume no responsibility for the content, privacy policies, or
-            practices of any third-party sites or services. We encourage you to review the Privacy
-            Policy of every site you visit.
+          <p className={p}>
+            Our website contains links to other sites and services. We have no control over and
+            assume no responsibility for the content, privacy policies, or practices of any
+            third-party sites or services. We encourage you to review the Privacy Policy of every
+            site you visit.
           </p>
-
           {/* Section 12 */}
           <ol className="list-decimal list-inside pb-[1em]" start={12}>
             <li>
@@ -504,21 +320,18 @@ export default function PrivacyPolicy() {
               </h2>
             </li>
           </ol>
-          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
-            Protecting the privacy of young children is especially important:
-          </p>
-          <ul className="list-inside list-disc space-y-[4px] pb-[1em]">
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
+          <p className={p}>Protecting the privacy of young children is especially important:</p>
+          <ul className="list-disc list-inside space-y-[4px] pb-[1em]">
+            <li className={li}>
               <strong>Age Restrictions:</strong> Our services are not intended for individuals under
               the age of 13.
             </li>
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
+            <li className={li}>
               <strong>Parental Consent:</strong> We do not knowingly collect personal information
               from children under 13 without parental consent. If you believe we might have any
               information from or about a child under 13, please contact us immediately.
             </li>
           </ul>
-
           {/* Section 13 */}
           <ol className="list-decimal list-inside pb-[1em]" start={13}>
             <li>
@@ -527,22 +340,21 @@ export default function PrivacyPolicy() {
               </h2>
             </li>
           </ol>
-          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
-            Your information may be transferred to—and maintained on—computers located outside of
+          <p className={p}>
+            Your information may be transferred to, and maintained on, computers located outside of
             your state, province, country, or other governmental jurisdiction where data protection
             laws may differ:
           </p>
-          <ul className="list-inside list-disc space-y-[4px] pb-[1em]">
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
+          <ul className="list-disc list-inside space-y-[4px] pb-[1em]">
+            <li className={li}>
               <strong>Consent to Transfer:</strong> Your consent to this Privacy Policy followed by
               your submission of such information represents your agreement to that transfer.
             </li>
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
+            <li className={li}>
               <strong>Compliance with Laws:</strong> We will take all steps reasonably necessary to
               ensure that your data is treated securely and in accordance with this Privacy Policy.
             </li>
           </ul>
-
           {/* Section 14 */}
           <ol className="list-decimal list-inside pb-[1em]" start={14}>
             <li>
@@ -551,21 +363,18 @@ export default function PrivacyPolicy() {
               </h2>
             </li>
           </ol>
-          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
-            We may update our Privacy Policy from time to time:
-          </p>
-          <ul className="list-inside list-disc space-y-[4px] pb-[1em]">
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
+          <p className={p}>We may update our Privacy Policy from time to time:</p>
+          <ul className="list-disc list-inside space-y-[4px] pb-[1em]">
+            <li className={li}>
               <strong>Notification of Changes:</strong> Any changes will be posted on this page with
               an updated effective date.
             </li>
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
+            <li className={li}>
               <strong>Review Periodically:</strong> We encourage users to frequently check this page
               for any changes to stay informed about how we are helping to protect the personal
               information we collect.
             </li>
           </ul>
-
           {/* Section 15 */}
           <ol className="list-decimal list-inside pb-[1em]" start={15}>
             <li>
@@ -574,49 +383,14 @@ export default function PrivacyPolicy() {
               </h2>
             </li>
           </ol>
-          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
+          <p className={p}>
             If you have any questions about this Privacy Policy, please contact us:
           </p>
-          <ul className="list-inside list-disc space-y-[4px] pb-[1em]">
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-              <strong>Email:</strong>{' '}
-              <a href="mailto:clarkemoyer@freeforcharity.org" className="text-[#007bff] underline">
-                clarkemoyer@freeforcharity.org
-              </a>{' '}
-              520-222-8104
-            </li>
-          </ul>
-
-          {/* Section 16 */}
-          <ol className="list-decimal list-inside pb-[1em]" start={16}>
-            <li>
-              <h2 className="text-[26px] leading-[26px] font-[700] text-[#333] mb-[10px]">
-                <strong>Additional Information</strong>
-              </h2>
-            </li>
-          </ol>
-
-          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
-            <strong>16.1. Data Protection Officer</strong>
-          </p>
-          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
-            We have appointed a Data Protection Officer (DPO) responsible for overseeing questions
-            in relation to this Privacy Policy:
-          </p>
-          <ul className="list-inside list-disc space-y-[4px] pb-[1em]">
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-              <strong>Contact DPO:</strong> Clarke Moyer{' '}
-              <a href="mailto:clarkemoyer@freeforcharity.org" className="text-[#007bff] underline">
-                clarkemoyer@freeforcharity.org
-              </a>{' '}
-              520-222-8104
-            </li>
-          </ul>
-
-          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[700] mt-[1.5em]">
+          <ContactDetails />
+          <p className={`${p} pt-[10px]`}>
             Your trust matters to us, and we are committed to protecting your personal information
             and using it responsibly.
-          </p>
+          </p>{' '}
         </div>
       </div>
     </main>
